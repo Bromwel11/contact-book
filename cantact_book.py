@@ -8,15 +8,15 @@ def display_menu():
   print("6. Exit")
 
 def add_contact(contact_book):
-  name = input()
-  phone = input()
-  email = input()
-  address = input()
+  name = input("Enter name: ")
+  phone = input("Enter phone: ")
+  email = input("Enter email: ")
+  address = input("Enter address: ")
   
   if name in contact_book:
     print("Contact already exists!")
   else:
-    cantact_book[name] = {
+    contact_book[name] = {
       "phone" : phone,
       "email" : email,
       "address" : address
@@ -24,7 +24,7 @@ def add_contact(contact_book):
     print("Contact added successfully!")
 
 def view_contact(contact_book):
-  name = input()
+  name = input("Enter name: ")
   
   if name in contact_book:
     contact = contact_book[name]
@@ -36,12 +36,12 @@ def view_contact(contact_book):
     print("Contact not found!")
 
 def edit_contact(contact_book):
-  name = input()
+  name = input("Enter name: ")
   
   if name in contact_book:
-    phone = input()
-    email = input()
-    address = input()
+    phone = input("Enter new phone: ")
+    email = input("Enter new email: ")
+    address = input("Enter new address: ")
     
     if phone != '':
       contact_book[name]['phone'] = phone
@@ -54,7 +54,7 @@ def edit_contact(contact_book):
     print("Contact not found!")
 
 def delete_contact(contact_book):
-  name = input()
+  name = input("Enter name: ")
   
   if name in contact_book:
     del contact_book[name]
@@ -77,7 +77,7 @@ contact_book = {}
 
 while True:
   display_menu()
-  choice = input()
+  choice = input("Enter your choice (1-6): ")
   
   if choice == '1':
     add_contact(contact_book)
