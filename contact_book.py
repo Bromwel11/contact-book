@@ -1,3 +1,4 @@
+import json
 def display_menu():
   print("Contact Book Menu:")
   print("1. Add Contact")
@@ -73,7 +74,18 @@ def list_all_contacts(contact_book):
       print(f"Address: {details['address']}")
       print()
 
-contact_book = {}
+def load_contacts():
+  try:
+    with open ("contacts.json") as file:
+      return json.load(file)
+  except FileNotFoundError:
+    return {}
+
+def save_contacts(contact_book):
+  with open("contacts.json","w") as file:
+    json.dump(contact_book, file)
+
+contact_book = load_contacts()
 
 while True:
   display_menu()
@@ -93,4 +105,5 @@ while True:
     break
   else:
     print("Invalid choice. Please try again.")
-    
+  if choice in ('1', '3', '4'):
+    save_contacts(contact_book)
